@@ -1,0 +1,47 @@
+import "./Product.css";
+import no_product_img from "../../assets/img/nan_product.webp";
+
+function Produc() {
+  return (
+    <div className="product">
+      <div className="product__header">
+        <span className="product__badge">Best Seller</span>
+        <button
+          className="product__favorite"
+          type="button"
+          aria-label="Marcar como favorito"
+        >
+          &hearts;
+        </button>
+      </div>
+
+      <div className="product__image">
+        <img
+          className="product__img"
+          src={no_product_img}
+          alt="Dunk High Green Satin Sneakers"
+        />
+      </div>
+      {
+        <div className="product__indicators">
+          <span className="product__dot product__dot--active" />
+          <span className="product__dot" />
+          <span className="product__dot" />
+        </div>
+      }
+      <div className="product__info">
+        <span className="product__brand">Nike</span>
+        <h3 className="product__name">
+          Dunk High &quot;Green Satin&quot; Sneakers
+        </h3>
+        <span className="product__price">$180.00</span>
+      </div>
+
+      <button className="product__cta" type="button">
+        Buy Now
+      </button>
+    </div>
+  );
+}
+
+export default Produc;
