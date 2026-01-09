@@ -1,0 +1,162 @@
+.cart-panel {
+  width: min(380px, 92vw);
+  height: 100vh;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-panel__header,
+.cart-panel__footer {
+  padding: 1rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.cart-panel__footer {
+  border-bottom: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.cart-panel__title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.cart-panel__close {
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: transparent;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.cart-panel__content {
+  padding: 1rem;
+  overflow: auto;
+  flex: 1;
+}
+
+.cart-panel__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cart-panel__item {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+}
+
+.cart-panel__image {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.cart-panel__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.cart-panel__row--bottom {
+  align-items: end;
+}
+
+.cart-panel__brand {
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+.cart-panel__name {
+  font-weight: 700;
+}
+
+.cart-panel__remove {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.cart-panel__remove-icon {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.cart-panel__qty {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cart-panel__qty-input {
+  width: 72px;
+}
+
+.cart-panel__subtotal {
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.cart-panel__total {
+  display: flex;
+  justify-content: space-between;
+}
+
+.cart-panel__total-amount {
+  color: var(--color-primary);
+}
+
+.cart-panel__actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.cart-panel__status {
+  margin: 0;
+  font-weight: 600;
+}
+
+.cart-panel__status--success {
+  color: var(--color-primary);
+}
+
+.cart-panel__status--error {
+  color: #dc2626;
+}
+
+.cart-panel__btn {
+  flex: 1;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #fff;
+  cursor: pointer;
+}
+
+.cart-panel__btn--primary {
+  background: #111827;
+  color: #fff;
+  border-color: #111827;
+}
+
+.cart-panel__btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
