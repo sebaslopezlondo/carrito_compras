@@ -5,6 +5,10 @@ import { useProducts } from "../products/useProducts";
 function ProductList() {
   const { data: products, loading, error } = useProducts();
 
+  if (!loading) {
+    console.log("Productos cargados:", products);
+  }
+
   return (
     <section className="product-list">
       {loading && (

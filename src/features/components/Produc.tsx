@@ -1,4 +1,5 @@
 import type { Product } from "../../core/types/product";
+import fallbackImage from "../../assets/img/nan_product.webp";
 import "./Product.css";
 
 type ProductCardProps = Product & {
@@ -14,6 +15,9 @@ function Produc({
   badge = "Best Seller",
   onAddToCart,
 }: ProductCardProps) {
+  const hasImage = typeof image === "string" && image.trim().length > 0;
+  const imageSrc = hasImage ? image : fallbackImage;
+
   return (
     <div className="product">
       <div className="product__header">
@@ -28,7 +32,7 @@ function Produc({
       </div>
 
       <div className="product__image">
-        <img className="product__img" src={image} alt={name} />
+        <img className="product__img" src={imageSrc} alt={name} />
       </div>
 
       <div className="product__indicators">

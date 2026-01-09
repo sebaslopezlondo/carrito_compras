@@ -1,4 +1,6 @@
-const BASE_URL = import.meta.env.VITE_API_URL ?? "";
+const rawBaseUrl = import.meta.env.VITE_API_URL ?? "";
+// Evita dobles barras si la variable trae "/" al final.
+const BASE_URL = rawBaseUrl.replace(/\/+$/, "");
 
 type RequestOptions = {
   signal?: AbortSignal;
