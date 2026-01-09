@@ -51,7 +51,7 @@ function Produc({
         className="product__cta"
         type="button"
         onClick={() => {
-          const product = { id, brand, name, price, image, badge };
+          const product = { id, brand, name, price, image: imageSrc, badge };
           console.log("Producto agregado:", product);
           onAddToCart?.(product);
         }}

@@ -1,13 +1,18 @@
 import "./productList.css";
 import Produc from "../components/Produc";
 import { useProducts } from "../products/useProducts";
+import { useEffect } from "react";
+import { useCartStore } from "../../core/store/cartStore";
 
 function ProductList() {
   const { data: products, loading, error } = useProducts();
+  const addToCart = useCartStore((state) => state.addToCart);
 
-  if (!loading) {
-    console.log("Productos cargados:", products);
-  }
+  useEffect(() => {
+    if (!loading) {
+      console.log("Productos cargados:", products);
+    }
+  }, [loading, products]);
 
   return (
     <section className="product-list">
@@ -29,7 +34,7 @@ function ProductList() {
 
       <div className="product-list__grid">
         {products.map((product) => (
-          <Produc key={product.id} {...product} />
+          <Produc key={product.id} {...product} onAddToCart={addToCart} />
         ))}
       </div>
     </section>
