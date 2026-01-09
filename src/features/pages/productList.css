@@ -8,3 +8,14 @@
   gap: 1.5rem;
   justify-items: center;
 }
+
+.product-list__status {
+  text-align: center;
+  padding: 1rem 0;
+  color: #475569;
+  font-weight: 600;
+}
+
+.product-list__status--error {
+  color: #dc2626;
+}

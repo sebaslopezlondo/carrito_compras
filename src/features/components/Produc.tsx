@@ -1,28 +1,19 @@
+import type { Product } from "../../core/types/product";
 import "./Product.css";
 
-type ProductCardProps = {
-  brand: string;
-  name: string;
-  price: number;
-  image: string;
-  badge?: string;
-  ctaLabel?: string;
+type ProductCardProps = Product & {
+  onAddToCart?: (product: Product) => void;
 };
 
 function Produc({
+  id,
   brand,
   name,
   price,
   image,
   badge = "Best Seller",
-  ctaLabel = "Buy Now",
+  onAddToCart,
 }: ProductCardProps) {
-  const priceLabel = new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    minimumFractionDigits: 2,
-  }).format(price);
-
   return (
     <div className="product">
       <div className="product__header">
@@ -49,11 +40,19 @@ function Produc({
       <div className="product__info">
         <span className="product__brand">{brand}</span>
         <h3 className="product__name">{name}</h3>
-        <span className="product__price">{priceLabel}</span>
+        <span className="product__price">${price}</span>
       </div>
 
-      <button className="product__cta" type="button">
-        {ctaLabel}
+      <button
+        className="product__cta"
+        type="button"
+        onClick={() => {
+          const product = { id, brand, name, price, image, badge };
+          console.log("Producto agregado:", product);
+          onAddToCart?.(product);
+        }}
+      >
+        Agregar al carrito
       </button>
     </div>
   );
