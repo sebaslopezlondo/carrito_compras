@@ -1,73 +1,54 @@
-# React + TypeScript + Vite
+# Ejecutar el Frontend (desde cero)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### 1) Clonar y entrar al proyecto
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+git clone https://github.com/sebaslopezlondo/carrito_compras.git
+cd carrito_compras
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 2) Instalar dependencias
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
+
+### 3) Configurar variables de entorno
+
+```bash
+copy .env.example .env
+```
+
+En `.env` configura la URL de la API:
+
+```bash
+VITE_API_URL=http://127.0.0.1:8000
+```
+
+### 4) Ejecutar el frontend
+
+```bash
+npm run dev
+```
+
+### 5) Probar
+
+- Frontend: `http://localhost:5173`
+- Listar productos: consume `GET http://127.0.0.1:8000/products`
+- Guardar carrito: envía `POST http://127.0.0.1:8000/cart`
+  - Body ejemplo:
+
+```json
+{ "items": [{ "product_id": 1, "quantity": 2 }] }
+```
+
+## Notas rápidas
+
+- `zustand` mantiene el carrito global y lo persiste en `localStorage` (hasta guardar con éxito).
+- `src/core/api` contiene el cliente HTTP y funciones para `/products` y `/cart`.
+- `src/features` agrupa la UI por funcionalidad (productos, carrito).
+
+## Datos y configuración
+
+- Vite solo expone variables con prefijo `VITE_`, por eso usamos `VITE_API_URL`.
+- Si tienes errores de CORS, permite `http://localhost:5173` en el backend.
